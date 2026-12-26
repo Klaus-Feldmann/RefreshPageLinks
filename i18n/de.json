@@ -1,0 +1,35 @@
+{
+  "@metadata": {
+    "authors": [
+      "AufEinWort",
+      "Sophos"
+    ]
+  },
+  "refreshpagelinks-desc": "Aktualisiert die abgeleiteten Verknüpfungs- und Kategoriedaten einer Seite ohne neue Revision.",
+  "refreshpagelinks": "Seitenverknüpfungen aktualisieren",
+  "refreshpagelinks-intro": "Die abgeleiteten Daten dieser Seite aktualisieren, ohne den Seiteninhalt zu bearbeiten.",
+  "refreshpagelinks-working": "Aktualisierung läuft …",
+  "refreshpagelinks-confirmed": "Aktualisierung der Seitenverknüpfungen bestätigt. Die Seitenrevision ist unverändert.",
+  "refreshpagelinks-pending": "Aktualisierung angefordert, Abschluss aber nicht bestätigt. Weitere Verarbeitung kann noch ausstehen. Die Kategorieänderungen sind eine Momentaufnahme.",
+  "refreshpagelinks-changed": "Die Seite oder ihre Revision hat sich während des Vorgangs geändert. Ein verlässlicher Ergebnisbericht ist nicht möglich.",
+  "refreshpagelinks-failed": "Der Vorgang konnte nicht abgeschlossen oder überprüft werden. Einzelne Aktualisierungen können bereits erfolgt sein.",
+  "refreshpagelinks-count": "Kategoriezugehörigkeiten: $1 → $2",
+  "refreshpagelinks-added": "Hinzugekommen ($1)",
+  "refreshpagelinks-removed": "Weggefallen ($1)",
+  "refreshpagelinks-none": "Keine Änderungen.",
+  "refreshpagelinks-limit": "Der Kategoriebericht ist begrenzt oder nicht verfügbar.",
+  "refreshpagelinks-reload": "Seite neu laden",
+  "refreshpagelinks-close": "Schließen",
+  "refreshpagelinks-request-failed": "Die Anfrage konnte nicht überprüft werden. Prüfe die Seite vor einem erneuten Versuch.",
+  "refreshpagelinks-denied": "Du hast nicht die erforderlichen Rechte, um diese Seite zu aktualisieren.",
+  "refreshpagelinks-stale": "Die Seite oder ihre Revision stimmt nicht mehr überein. Lade die Seite vor der Aktualisierung erneut.",
+  "refreshpagelinks-readonly": "Das Wiki ist schreibgeschützt.",
+  "right-refreshpagelinks": "Abgeleitete Seitenverknüpfungen aktualisieren",
+  "action-refreshpagelinks": "abgeleitete Seitenverknüpfungen zu aktualisieren",
+  "tooltip-t-refreshpagelinks": "Verknüpfungs- und Kategoriedaten dieser Seite aktualisieren",
+  "apihelp-refreshpagelinks-summary": "Abgeleitete Daten einer bestehenden Seite ohne rekursive Aktualisierung erneuern.",
+  "apihelp-refreshpagelinks-param-title": "Seitentitel.",
+  "apihelp-refreshpagelinks-param-pageid": "Erwartete Seiten-ID.",
+  "apihelp-refreshpagelinks-param-revid": "Erwartete aktuelle Revisions-ID.",
+  "refreshpagelinks-toolbox": "Seitenverknüpfungen aktualisieren"
+}

@@ -1,0 +1,35 @@
+{
+  "refreshpagelinks-desc": "Extension message: refreshpagelinks-desc",
+  "refreshpagelinks": "Extension message: refreshpagelinks",
+  "refreshpagelinks-intro": "Extension message: refreshpagelinks-intro",
+  "refreshpagelinks-working": "Extension message: refreshpagelinks-working",
+  "refreshpagelinks-confirmed": "Extension message: refreshpagelinks-confirmed",
+  "refreshpagelinks-pending": "Extension message: refreshpagelinks-pending",
+  "refreshpagelinks-changed": "Extension message: refreshpagelinks-changed",
+  "refreshpagelinks-failed": "Extension message: refreshpagelinks-failed",
+  "refreshpagelinks-count": "Extension message: refreshpagelinks-count",
+  "refreshpagelinks-added": "Extension message: refreshpagelinks-added",
+  "refreshpagelinks-removed": "Extension message: refreshpagelinks-removed",
+  "refreshpagelinks-none": "Extension message: refreshpagelinks-none",
+  "refreshpagelinks-limit": "Extension message: refreshpagelinks-limit",
+  "refreshpagelinks-reload": "Extension message: refreshpagelinks-reload",
+  "refreshpagelinks-close": "Extension message: refreshpagelinks-close",
+  "refreshpagelinks-request-failed": "Extension message: refreshpagelinks-request-failed",
+  "refreshpagelinks-denied": "Extension message: refreshpagelinks-denied",
+  "refreshpagelinks-stale": "Extension message: refreshpagelinks-stale",
+  "refreshpagelinks-readonly": "Extension message: refreshpagelinks-readonly",
+  "right-refreshpagelinks": "Extension message: right-refreshpagelinks",
+  "action-refreshpagelinks": "Extension message: action-refreshpagelinks",
+  "tooltip-t-refreshpagelinks": "Extension message: tooltip-t-refreshpagelinks",
+  "apihelp-refreshpagelinks-summary": "Extension message: apihelp-refreshpagelinks-summary",
+  "apihelp-refreshpagelinks-param-title": "Extension message: apihelp-refreshpagelinks-param-title",
+  "apihelp-refreshpagelinks-param-pageid": "Extension message: apihelp-refreshpagelinks-param-pageid",
+  "apihelp-refreshpagelinks-param-revid": "Extension message: apihelp-refreshpagelinks-param-revid",
+  "@metadata": {
+    "authors": [
+      "AufEinWort",
+      "Sophos"
+    ]
+  },
+  "refreshpagelinks-toolbox": "Label of the link in the page tools menu. Can be overridden independently."
+}

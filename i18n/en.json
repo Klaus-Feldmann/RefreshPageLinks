@@ -1,0 +1,35 @@
+{
+  "@metadata": {
+    "authors": [
+      "AufEinWort",
+      "Sophos"
+    ]
+  },
+  "refreshpagelinks-desc": "Refreshes the current page's derived link and category data without creating a revision.",
+  "refreshpagelinks": "Refresh page links",
+  "refreshpagelinks-intro": "Refresh the derived data of this page without editing its content.",
+  "refreshpagelinks-working": "Refreshing…",
+  "refreshpagelinks-confirmed": "Native link update confirmed. The page revision is unchanged.",
+  "refreshpagelinks-pending": "Update requested, but completion was not confirmed. Work may still be queued. The category differences are only a snapshot.",
+  "refreshpagelinks-changed": "The page or its revision changed during the operation. No reliable result can be reported.",
+  "refreshpagelinks-failed": "The operation could not be completed or verified. Some updates may already have taken place.",
+  "refreshpagelinks-count": "Category memberships: $1 → $2",
+  "refreshpagelinks-added": "Added ($1)",
+  "refreshpagelinks-removed": "Removed ($1)",
+  "refreshpagelinks-none": "No changes.",
+  "refreshpagelinks-limit": "The category report is limited or unavailable.",
+  "refreshpagelinks-reload": "Reload page",
+  "refreshpagelinks-close": "Close",
+  "refreshpagelinks-request-failed": "The request could not be verified. Check the page before trying again.",
+  "refreshpagelinks-denied": "You are not permitted to refresh this page.",
+  "refreshpagelinks-stale": "The page or its revision no longer matches. Reload the page before refreshing its links.",
+  "refreshpagelinks-readonly": "The wiki is in read-only mode.",
+  "right-refreshpagelinks": "Refresh derived link data of a page",
+  "action-refreshpagelinks": "refresh derived link data of a page",
+  "tooltip-t-refreshpagelinks": "Refresh the link and category data of this page",
+  "apihelp-refreshpagelinks-summary": "Nonrecursively refresh the derived data of one existing page.",
+  "apihelp-refreshpagelinks-param-title": "Page title.",
+  "apihelp-refreshpagelinks-param-pageid": "Expected page ID.",
+  "apihelp-refreshpagelinks-param-revid": "Expected current revision ID.",
+  "refreshpagelinks-toolbox": "Refresh page links"
+}
