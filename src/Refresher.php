@@ -13,6 +13,7 @@ use MediaWiki\Permissions\Authority;
 use MediaWiki\Revision\RevisionRecord;
 use MediaWiki\Status\Status;
 use MediaWiki\Title\Title;
+use MediaWiki\User\UserIdentity;
 use Wikimedia\Rdbms\IDBAccessObject;
 
 final class Refresher {
@@ -81,6 +82,33 @@ final class Refresher {
 		if ( !$revision || $revision->getPageId() !== $id || !$revision->userCan( RevisionRecord::DELETED_TEXT, $authority ) ) {
 			return Status::newFatal( 'refreshpagelinks-denied' );
 		}
+		return self::refresh( $title, $id, $rev, $authority->getUser()->getName(), $authority->getUser() );
+	}
+
+	/** Administrative CLI only; no web permission or rate-limit bypass is exposed. */
+	public static function runMaintenance( Title $title, int $id, int $rev ): Status {
+		if ( PHP_SAPI !== 'cli' || !defined( 'MW_ENTRY_POINT' ) || MW_ENTRY_POINT !== 'cli' ||
+			!$title->canExist() || $title->isExternal() ) {
+			return Status::newFatal( 'refreshpagelinks-denied' );
+		}
+		$services = MediaWikiServices::getInstance();
+		if ( $services->getReadOnlyMode()->isReadOnly() ) {
+			return Status::newFatal( 'refreshpagelinks-readonly' );
+		}
+		if ( self::state( $title ) !== [ $id, $rev ] ) {
+			return Status::newFatal( 'refreshpagelinks-stale' );
+		}
+		$revision = $services->getRevisionLookup()->getRevisionById( $rev, IDBAccessObject::READ_LATEST );
+		if ( !$revision || $revision->getPageId() !== $id || $revision->isDeleted( RevisionRecord::DELETED_TEXT ) ) {
+			return Status::newFatal( 'refreshpagelinks-denied' );
+		}
+		return self::refresh( $title, $id, $rev, 'RefreshPageLinks maintenance', null );
+	}
+
+	private static function refresh(
+		Title $title, int $id, int $rev, string $agent, ?UserIdentity $user
+	): Status {
+		$services = MediaWikiServices::getInstance();
 		$lb = $services->getDBLoadBalancerFactory();
 		$before = self::categories( $id );
 		$lb->commitPrimaryChanges( __METHOD__ );
@@ -88,7 +116,6 @@ final class Refresher {
 			return Status::newFatal( 'refreshpagelinks-stale' );
 		}
 		$page = $services->getWikiPageFactory()->newFromTitle( $title );
-		$agent = $authority->getUser()->getName();
 		$now = wfTimestampNow();
 		self::$observation = [ $id, $rev, $agent, false ];
 		try {
@@ -97,11 +124,14 @@ final class Refresher {
 				return Status::newGood( [ 'status' => 'failed' ] );
 			}
 			$page->updateParserCache( [ 'causeAction' => self::CAUSE, 'causeAgent' => $agent ] );
-			$page->doSecondaryDataUpdates( [
+			$options = [
 				'recursive' => false, 'causeAction' => self::CAUSE, 'causeAgent' => $agent,
-				'triggeringUser' => $authority->getUser(),
 				'defer' => DeferredUpdates::PRESEND, 'freshness' => $now
-			] );
+			];
+			if ( $user !== null ) {
+				$options['triggeringUser'] = $user;
+			}
+			$page->doSecondaryDataUpdates( $options );
 			$lb->commitPrimaryChanges( __METHOD__ );
 			DeferredUpdates::doUpdates();
 			$lb->commitPrimaryChanges( __METHOD__ );

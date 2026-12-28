@@ -1,34 +1,120 @@
 {
   "name": "RefreshPageLinks",
-  "version": "0.1.0",
-  "author": ["AufEinWort (Softwaredesign)", "ChatGPT/Sophos (Programmierung)"],
+  "version": "0.5.0",
+  "author": [
+    "AufEinWort (Softwaredesign)",
+    "ChatGPT/Sophos (Programmierung)"
+  ],
   "url": "https://www.mediawiki.org/wiki/Extension:RefreshPageLinks",
   "descriptionmsg": "refreshpagelinks-desc",
   "license-name": "GPL-2.0-or-later",
   "type": "other",
-  "requires": {"MediaWiki": ">= 1.47.0"},
-  "AutoloadNamespaces": {"AEWI\\RefreshPageLinks\\": "src/"},
-  "MessagesDirs": {"RefreshPageLinks": ["i18n"]},
-  "AvailableRights": ["refreshpagelinks"],
-  "GroupPermissions": {"sysop": {"refreshpagelinks": true}},
+  "requires": {
+    "MediaWiki": ">= 1.47.0"
+  },
+  "AutoloadNamespaces": {
+    "AEWI\\RefreshPageLinks\\": "src/"
+  },
+  "MessagesDirs": {
+    "RefreshPageLinks": [
+      "i18n"
+    ]
+  },
+  "AvailableRights": [
+    "refreshpagelinks"
+  ],
+  "GroupPermissions": {
+    "sysop": {
+      "refreshpagelinks": true
+    }
+  },
   "Hooks": {
     "SidebarBeforeOutput": "AEWI\\RefreshPageLinks\\Hooks::onSidebarBeforeOutput",
     "BeforePageDisplay": "AEWI\\RefreshPageLinks\\Hooks::onBeforePageDisplay",
-    "LinksUpdateComplete": "AEWI\\RefreshPageLinks\\Refresher::onLinksUpdateComplete"
+    "LinksUpdateComplete": "AEWI\\RefreshPageLinks\\Refresher::onLinksUpdateComplete",
+    "LoadExtensionSchemaUpdates": "AEWI\\RefreshPageLinks\\Hooks::onLoadExtensionSchemaUpdates"
   },
-  "Actions": {"refreshpagelinks": "AEWI\\RefreshPageLinks\\RefreshAction"},
-  "APIModules": {"refreshpagelinks": "AEWI\\RefreshPageLinks\\ApiRefresh"},
-  "ResourceFileModulePaths": {"localBasePath": "", "remoteExtPath": "RefreshPageLinks"},
+  "Actions": {
+    "refreshpagelinks": "AEWI\\RefreshPageLinks\\RefreshAction"
+  },
+  "APIModules": {
+    "refreshpagelinks": "AEWI\\RefreshPageLinks\\ApiRefresh",
+    "refreshpagelinksplan": "AEWI\\RefreshPageLinks\\ApiPlan",
+    "refreshpagelinksbatch": "AEWI\\RefreshPageLinks\\ApiBatch"
+  },
+  "ResourceFileModulePaths": {
+    "localBasePath": "",
+    "remoteExtPath": "RefreshPageLinks"
+  },
   "ResourceModules": {
     "ext.refreshpagelinks": {
-      "scripts": ["resources/refresh.js"],
-      "dependencies": ["mediawiki.api", "mediawiki.util", "oojs-ui-windows"],
+      "scripts": [
+        "resources/refresh.js"
+      ],
+      "dependencies": [
+        "mediawiki.api",
+        "mediawiki.util",
+        "oojs-ui-windows"
+      ],
       "messages": [
-        "refreshpagelinks", "refreshpagelinks-working", "refreshpagelinks-confirmed",
-        "refreshpagelinks-pending", "refreshpagelinks-changed", "refreshpagelinks-failed",
-        "refreshpagelinks-count", "refreshpagelinks-added", "refreshpagelinks-removed",
-        "refreshpagelinks-none", "refreshpagelinks-limit", "refreshpagelinks-reload",
-        "refreshpagelinks-close", "refreshpagelinks-request-failed"
+        "refreshpagelinks",
+        "refreshpagelinks-working",
+        "refreshpagelinks-confirmed",
+        "refreshpagelinks-pending",
+        "refreshpagelinks-changed",
+        "refreshpagelinks-failed",
+        "refreshpagelinks-count",
+        "refreshpagelinks-added",
+        "refreshpagelinks-removed",
+        "refreshpagelinks-none",
+        "refreshpagelinks-limit",
+        "refreshpagelinks-reload",
+        "refreshpagelinks-close",
+        "refreshpagelinks-request-failed",
+        "refreshpagelinks-scope",
+        "refreshpagelinks-scope-current",
+        "refreshpagelinks-scope-subpages",
+        "refreshpagelinks-scope-category",
+        "refreshpagelinks-scope-class",
+        "refreshpagelinks-start",
+        "refreshpagelinks-cancel",
+        "refreshpagelinks-plan-confirm",
+        "refreshpagelinks-progress",
+        "refreshpagelinks-stop",
+        "refreshpagelinks-batch-summary",
+        "refreshpagelinks-batch-not-run",
+        "refreshpagelinks-batch-root-deferred",
+        "refreshpagelinks-batch-request-error",
+        "refreshpagelinks-batch-detail",
+        "refreshpagelinks-batch-stopped",
+        "refreshpagelinks-batch-planning",
+        "refreshpagelinks-execute",
+        "refreshpagelinks-plan-overflow",
+        "refreshpagelinks-plan-confirm-partial",
+        "refreshpagelinks-batch-partial",
+        "refreshpagelinks-batch-conflict",
+        "refreshpagelinks-batch-preview-changed",
+        "refreshpagelinks-batch-state-ready",
+        "refreshpagelinks-batch-state-running",
+        "refreshpagelinks-batch-state-paused",
+        "refreshpagelinks-batch-state-halted",
+        "refreshpagelinks-batch-state-done",
+        "refreshpagelinks-batch-state-closed",
+        "refreshpagelinks-batch-remaining",
+        "refreshpagelinks-batch-inflight",
+        "refreshpagelinks-batch-results",
+        "refreshpagelinks-batch-load-results",
+        "refreshpagelinks-batch-hidden",
+        "refreshpagelinks-batch-duration",
+        "refreshpagelinks-batch-reopen",
+        "refreshpagelinks-batch-new",
+        "refreshpagelinks-batch-action-resume",
+        "refreshpagelinks-batch-action-close",
+        "refreshpagelinks-batch-next-action",
+        "refreshpagelinks-batch-close-confirm",
+        "refreshpagelinks-stop-package",
+        "refreshpagelinks-selection-limit",
+        "refreshpagelinks-selection-invalid"
       ]
     }
   },
